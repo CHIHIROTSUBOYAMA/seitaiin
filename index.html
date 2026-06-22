@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>こもれび整骨院｜痛みの原因から整える整体院・接骨院</title>
+<meta name="description" content="こもれび整骨院は、お一人おひとりに合わせた施術で痛みの原因から整える整体院・接骨院です。完全予約制／平日 夜7時まで。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{ background:#fffefb; font-family:'Zen Maru Gothic',sans-serif; color:#33372d; overflow-x:hidden; }
+  ::selection{ background:#cfe0bf; }
+  img{ display:block; max-width:100%; }
+  a{ color:inherit; text-decoration:none; }
+
+  /* Image placeholders (swap for real <img> later) */
+  .img-ph{
+    display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(135deg,#e9ede3 0%,#dde3d3 100%);
+    color:#8a937e; font-size:12px; line-height:1.5; text-align:center; padding:10px;
+  }
+
+  /* 帯（セクション背景）は全幅 / 中身は中央寄せ */
+  .shell{ width:100%; }
+  .inner{ max-width:1180px; margin:0 auto; }
+
+  /* eyebrow + heading helpers */
+  .eyebrow{ font-size:12px; letter-spacing:.22em; color:#8aa873; font-weight:700; }
+  .h-sec{ font-family:'Zen Maru Gothic',sans-serif; font-weight:700; color:#33372d; }
+
+  .dashed{
+    background-image:repeating-linear-gradient(135deg,#c49a6c 0,#c49a6c 3px,transparent 3px,transparent 7px);
+    background-repeat:no-repeat; background-position:0 100%;
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- ===================== ヘッダー（全幅） ===================== -->
+  <header style="position:sticky; top:0; z-index:50; background:rgba(255,254,251,.94); backdrop-filter:blur(8px); border-bottom:1px solid #ecebe3;">
+    <div style="display:flex; align-items:center; justify-content:space-between; padding:16px 48px;">
+      <div style="display:flex; align-items:baseline; gap:14px;">
+        <div>
+          <div style="font-size:10px; color:#9a9a90; letter-spacing:.05em;">からだの土台から見直す整体院・接骨院</div>
+          <div style="font-size:25px; font-weight:700; color:#3f5d31; letter-spacing:.1em;">こもれび整骨院</div>
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; gap:26px;">
+        <nav style="display:flex; gap:20px; font-size:13.5px; color:#52584a; font-weight:500;">
+          <a href="#reason">当院の強み</a><a href="#feature">特徴</a><a href="#symptoms">症状から探す</a><a href="#voice">お客様の声</a><a href="#blog">お知らせ</a>
+        </nav>
+        <div style="text-align:right; line-height:1.15;">
+          <div style="font-size:10px; color:#8a8a80; letter-spacing:.02em;">完全予約制／平日 夜7時まで</div>
+          <div style="font-size:21px; font-weight:700; color:#3f5d31;">00-0000-0000</div>
+        </div>
+        <a href="#cta" style="background:#5f8c47; color:#fff; font-size:14px; font-weight:700; padding:13px 24px; border-radius:8px; box-shadow:0 4px 14px rgba(95,140,71,.32);">WEB予約</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== ヒーロー（全幅・画像はcoverで配置） ===================== -->
+  <section style="position:relative; padding:0;">
+    <img src="360_F_517405843_gUI7e6zp8DrjWAcKVP2L9vbxANKBZ8Lz.jpg" alt="こもれび整骨院の施術風景" style="width:100%; height:700px; object-fit:cover; object-position:center 72%; display:block;">
+    <!-- お知らせ（ヒーロー画像の上に浮かせる） -->
+    <a href="#blog" style="position:absolute; top:24px; right:32px; z-index:5; display:inline-flex; align-items:center; gap:12px; max-width:92%; background:rgba(255,254,251,.92); backdrop-filter:blur(6px); border-radius:999px; padding:7px 18px 7px 7px; box-shadow:0 8px 24px rgba(20,28,16,.22); font-size:13px; color:#4f5f42; white-space:nowrap;">
+      <span style="flex:none; background:#5f8c47; color:#fff; font-size:11px; font-weight:700; padding:4px 13px; border-radius:999px; letter-spacing:.04em;">お知らせ</span>
+      <span style="font-weight:500; overflow:hidden; text-overflow:ellipsis;">年末年始の休診日のご案内を掲載しました</span>
+      <span style="flex:none; font-size:12px; color:#7a8a6a;">2024.12.07 →</span>
+    </a>
+    <!-- やわらかい波形の境界（緑のアクセント＋白の二層） -->
+    <div style="position:relative; width:100%; height:78px; margin-top:-78px; z-index:2; pointer-events:none;">
+      <!-- 緑のアクセント波（後ろ） -->
+      <svg viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true" style="position:absolute; inset:0; width:100%; height:100%;">
+        <path fill="#8aa873" d="M0,50 C240,80 480,30 720,45 C960,60 1200,82 1440,50 L1440,100 L0,100 Z"></path>
+      </svg>
+      <!-- 白い波（前面・少し下げて緑を帯状に見せる） -->
+      <svg viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true" style="position:absolute; inset:0; width:100%; height:100%;">
+        <path fill="#fffefb" d="M0,62 C240,92 480,42 720,57 C960,72 1200,94 1440,62 L1440,100 L0,100 Z"></path>
+      </svg>
+    </div>
+    <div class="inner">
+      <div style="min-height:300px; padding:48px 56px; text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+        <div style="display:inline-block; font-size:13px; color:#5e7a48; font-weight:700; border-bottom:2px solid #cfe0bf; padding-bottom:2px;">こもれび整骨院が大切にしていること</div>
+        <div style="font-size:28px; font-weight:900; color:#33372d; line-height:1.5; margin-top:16px;">その場しのぎで終わらせない、<br>原因に向き合う施術を</div>
+        <div style="font-size:15px; line-height:1.9; color:#5a5a52; max-width:680px; margin-top:16px;">痛みの出ている場所だけを診るのではなく、その痛みを引き起こしている姿勢のクセや日々の習慣までしっかり確認。あなたの身体に合わせた施術で、不調のもとそのものを整えていきます。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 当院の強み ===================== -->
+  <section>
+    <div class="inner" id="reason" style="padding:74px 64px 24px;">
+      <div style="text-align:center; margin-bottom:48px;">
+        <div class="eyebrow">REASON</div>
+        <div class="h-sec" style="font-size:30px; margin-top:10px;">こもれび整骨院が選ばれる理由</div>
+      </div>
+
+      <div style="display:flex; gap:48px; align-items:stretch; margin-bottom:46px; flex-direction:row;">
+        <div style="flex:none; width:440px; position:relative;">
+          <div class="img-ph" style="width:440px; height:100%; min-height:280px; border-radius:14px;">施術風景の写真</div>
+        </div>
+        <div style="flex:1; min-height:280px; display:flex; flex-direction:column; justify-content:center; position:relative; overflow:hidden; text-align:right;">
+          <div aria-hidden="true" style="position:absolute; right:-12px; top:50%; transform:translateY(-50%); font-size:170px; font-weight:700; line-height:1; color:#e3eed9; z-index:0; pointer-events:none; user-select:none;">01</div>
+          <div style="position:relative; z-index:1;">
+            <div style="font-size:24px; font-weight:700; color:#33372d; line-height:1.6;">一人ひとりに合わせた施術で、不調のもとへ</div>
+            <div style="font-size:14.5px; line-height:2; color:#5d5d54; margin-top:16px;">同じ症状でも、その背景にある原因は人それぞれ。当院ではじっくりとお話とお身体の状態をうかがい、あなたに合った方法を組み立てます。型にはめず、必要な施術だけをお届けします。</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:48px; align-items:stretch; margin-bottom:46px; flex-direction:row-reverse;">
+        <div style="flex:none; width:440px; position:relative;">
+          <div class="img-ph" style="width:440px; height:100%; min-height:280px; border-radius:14px;">問診・カウンセリングの写真</div>
+        </div>
+        <div style="flex:1; min-height:280px; display:flex; flex-direction:column; justify-content:center; position:relative; overflow:hidden;">
+          <div aria-hidden="true" style="position:absolute; left:-12px; top:50%; transform:translateY(-50%); font-size:170px; font-weight:700; line-height:1; color:#e3eed9; z-index:0; pointer-events:none; user-select:none;">02</div>
+          <div style="position:relative; z-index:1;">
+            <div style="font-size:24px; font-weight:700; color:#33372d; line-height:1.6;">ゴールが見えるから、通院に迷いがない</div>
+            <div style="font-size:14.5px; line-height:2; color:#5d5d54; margin-top:16px;">「あとどれくらい通えばいいの？」という不安を残さないよう、初回に今の状態と回復までの見通しをわかりやすくご説明。だらだらと続けるのではなく、目標に向かって計画的に進めます。</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:48px; align-items:stretch; margin-bottom:46px; flex-direction:row;">
+        <div style="flex:none; width:440px; position:relative;">
+          <div class="img-ph" style="width:440px; height:100%; min-height:280px; border-radius:14px;">ストレッチ・セルフケア指導の写真</div>
+        </div>
+        <div style="flex:1; min-height:280px; display:flex; flex-direction:column; justify-content:center; position:relative; overflow:hidden; text-align:right;">
+          <div aria-hidden="true" style="position:absolute; right:-12px; top:50%; transform:translateY(-50%); font-size:170px; font-weight:700; line-height:1; color:#e3eed9; z-index:0; pointer-events:none; user-select:none;">03</div>
+          <div style="position:relative; z-index:1;">
+            <div style="font-size:24px; font-weight:700; color:#33372d; line-height:1.6;">良くなった状態を、長く保てるように</div>
+            <div style="font-size:14.5px; line-height:2; color:#5d5d54; margin-top:16px;">施術で整えた身体をキープするために、ご自宅でできる簡単なケアや日常のコツもお伝えします。通い終えたあとも、ご自身で良い状態を続けていけるようサポートします。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== こんな方 ===================== -->
+  <section>
+    <div class="inner" style="padding:54px 64px;">
+      <div style="position:relative; background:#f7efe4; border-radius:20px; padding:48px 52px; overflow:hidden;">
+        <div style="position:absolute; top:-40px; right:-30px; width:200px; height:200px; border-radius:50%; background:#f1e3d0; opacity:.6;"></div>
+        <div style="position:relative; text-align:center; margin-bottom:34px;">
+          <div style="font-size:12px; letter-spacing:.22em; color:#c49a6c; font-weight:700;">CHECK LIST</div>
+          <div class="h-sec" style="font-size:26px; color:#b5703a; margin-top:10px;">こんなお悩み、ありませんか？</div>
+        </div>
+        <div style="position:relative; max-width:680px; margin:0 auto; display:flex; flex-direction:column; gap:14px;">
+          <div style="display:flex; gap:18px; align-items:center; background:#fff; border-radius:13px; padding:20px 26px; box-shadow:0 4px 16px rgba(150,110,60,.07);">
+            <span style="flex:none; width:32px; height:32px; border-radius:9px; background:#5f8c47; color:#fff; display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:900;">✓</span>
+            <span style="font-size:16px; line-height:1.7; color:#4a4a42; font-weight:500;">いくつもの病院や整体に通ったのに、思うように良くならない</span>
+          </div>
+          <div style="display:flex; gap:18px; align-items:center; background:#fff; border-radius:13px; padding:20px 26px; box-shadow:0 4px 16px rgba(150,110,60,.07);">
+            <span style="flex:none; width:32px; height:32px; border-radius:9px; background:#5f8c47; color:#fff; display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:900;">✓</span>
+            <span style="font-size:16px; line-height:1.7; color:#4a4a42; font-weight:500;">その時は楽になっても、しばらくすると同じ痛みが戻ってくる</span>
+          </div>
+          <div style="display:flex; gap:18px; align-items:center; background:#fff; border-radius:13px; padding:20px 26px; box-shadow:0 4px 16px rgba(150,110,60,.07);">
+            <span style="flex:none; width:32px; height:32px; border-radius:9px; background:#5f8c47; color:#fff; display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:900;">✓</span>
+            <span style="font-size:16px; line-height:1.7; color:#4a4a42; font-weight:500;">毎日が忙しく、できるだけ少ない回数でしっかり治したい</span>
+          </div>
+        </div>
+        <div style="position:relative; text-align:center; font-size:14.5px; color:#8a6a48; margin-top:32px; line-height:1.9;">ひとつでも思い当たる方は、どうぞ一度ご相談ください。<br>当院は、その場かぎりで終わらせない施術を心がけています。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 特徴 ===================== -->
+  <section>
+    <div class="inner" id="feature" style="padding:54px 64px 30px;">
+      <div style="text-align:center; margin-bottom:44px;">
+        <div class="eyebrow">FEATURE</div>
+        <div class="h-sec" style="font-size:30px; margin-top:10px;">こもれび整骨院の特徴</div>
+      </div>
+      <div style="display:grid; grid-template-columns:1.15fr 1fr 1fr; grid-template-rows:1fr 1fr; gap:18px;">
+        <div style="grid-row:1 / span 2; background:#e3efd9; border-radius:20px; padding:42px 40px; display:flex; flex-direction:column; justify-content:center;">
+          <div style="font-size:12px; letter-spacing:.16em; color:#6f8a5c; font-weight:700;">ATMOSPHERE</div>
+          <div class="dashed" style="font-size:34px; font-weight:700; color:#33372d; line-height:1.4; margin-top:14px; align-self:flex-start; padding-bottom:6px; background-size:100% 9px;">話しやすい空気</div>
+          <div style="font-size:14px; line-height:1.95; color:#5d6b50; margin-top:22px;">ちょっとした不安も気軽に口にできる、おだやかな院内です。スタッフ一同、笑顔でお出迎えします。小さなお悩みも遠慮なくお聞かせください。</div>
+        </div>
+
+        <div style="background:#e8f1e0; border-radius:16px; padding:26px 28px;">
+          <div style="font-size:13px; font-weight:700; color:#6f8a5c;">予約</div>
+          <div style="display:flex; align-items:baseline; gap:4px; margin-top:8px; flex-wrap:nowrap;">
+            <span class="dashed" style="font-size:32px; font-weight:700; color:#33372d; line-height:1.2; white-space:nowrap; padding-bottom:5px; background-size:100% 8px;">完全予約制</span>
+          </div>
+          <div style="font-size:12.5px; line-height:1.8; color:#5d6b50; margin-top:16px;">お待たせしません。ご予約の時間にしっかり向き合います。</div>
+        </div>
+
+        <div style="background:#e8f1e0; border-radius:16px; padding:26px 28px;">
+          <div style="font-size:13px; font-weight:700; color:#6f8a5c;">受付</div>
+          <div style="display:flex; align-items:baseline; gap:4px; margin-top:8px; flex-wrap:nowrap;">
+            <span class="dashed" style="font-size:32px; font-weight:700; color:#33372d; line-height:1.2; white-space:nowrap; padding-bottom:5px; background-size:100% 8px;">夜7時</span>
+            <span style="font-size:16px; font-weight:700; color:#5f8c47;">まで</span>
+          </div>
+          <div style="font-size:12.5px; line-height:1.8; color:#5d6b50; margin-top:16px;">お仕事帰りでも立ち寄りやすい受付時間です。</div>
+        </div>
+
+        <div style="background:#e8f1e0; border-radius:16px; padding:26px 28px;">
+          <div style="font-size:13px; font-weight:700; color:#6f8a5c;">アクセス</div>
+          <div style="display:flex; align-items:baseline; gap:4px; margin-top:8px; flex-wrap:nowrap;">
+            <span class="dashed" style="font-size:32px; font-weight:700; color:#33372d; line-height:1.2; white-space:nowrap; padding-bottom:5px; background-size:100% 8px;">駅チカ</span>
+          </div>
+          <div style="font-size:12.5px; line-height:1.8; color:#5d6b50; margin-top:16px;">駅から近く、雨の日でも足を運びやすい場所です。</div>
+        </div>
+
+        <div style="background:#e8f1e0; border-radius:16px; padding:26px 28px;">
+          <div style="font-size:13px; font-weight:700; color:#6f8a5c;">プライバシー</div>
+          <div style="display:flex; align-items:baseline; gap:4px; margin-top:8px; flex-wrap:nowrap;">
+            <span class="dashed" style="font-size:32px; font-weight:700; color:#33372d; line-height:1.2; white-space:nowrap; padding-bottom:5px; background-size:100% 8px;">半個室</span>
+            <span style="font-size:16px; font-weight:700; color:#5f8c47;">で安心</span>
+          </div>
+          <div style="font-size:12.5px; line-height:1.8; color:#5d6b50; margin-top:16px;">人目を気にせずリラックス。着替えのご用意もあり手ぶらでOK。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 保険 vs 自費 ===================== -->
+  <section>
+    <div class="inner" style="padding:54px 64px;">
+      <div style="background:#fffefb; border:1px solid #ebeae2; border-radius:20px; padding:46px 48px;">
+        <div style="text-align:center; margin-bottom:34px;">
+          <div class="h-sec" style="font-size:26px;">保険施術と自費施術のちがい</div>
+          <div style="font-size:14px; color:#6f6f66; margin-top:12px; line-height:1.8;">それぞれ役割が異なります。当院では症状とご希望をうかがいながら、最適な施術をご提案します。</div>
+        </div>
+        <div style="display:grid; grid-template-columns:120px 1fr 1fr; border:1px solid #e6e5dc; border-radius:14px; overflow:hidden; font-size:13.5px;">
+          <div style="background:#f4f2ea;"></div>
+          <div style="background:#f4f2ea; padding:18px 20px; text-align:center; font-size:17px; font-weight:700; color:#52584a; border-left:1px solid #e6e5dc;">保険施術</div>
+          <div style="background:#3f5d31; padding:18px 20px; text-align:center; font-size:17px; font-weight:700; color:#fff;">自費施術<span style="display:block; font-size:11px; font-weight:500; color:#cdddc0; margin-top:3px;">根本改善メニュー</span></div>
+
+          <div style="background:#faf9f4; padding:18px 16px; font-weight:700; color:#52584a; border-top:1px solid #e6e5dc; display:flex; align-items:center;">こんな方に</div>
+          <div style="padding:18px 20px; color:#5d5d54; line-height:1.7; border-top:1px solid #e6e5dc; border-left:1px solid #e6e5dc;">捻挫・打撲・肉ばなれなど、原因のはっきりした急なケガでお困りの方</div>
+          <div style="padding:18px 20px; color:#34492a; line-height:1.7; font-weight:500; border-top:1px solid #e6e5dc; background:#f3f7ef;">長引く痛みやしびれ、くり返す不調を、根本から見直したい方</div>
+
+          <div style="background:#faf9f4; padding:18px 16px; font-weight:700; color:#52584a; border-top:1px solid #e6e5dc; display:flex; align-items:center;">ねらい</div>
+          <div style="padding:18px 20px; color:#5d5d54; line-height:1.7; border-top:1px solid #e6e5dc; border-left:1px solid #e6e5dc;">急なケガへの処置と、つらい症状をやわらげること</div>
+          <div style="padding:18px 20px; color:#34492a; line-height:1.7; font-weight:500; border-top:1px solid #e6e5dc; background:#f3f7ef;">原因へのアプローチと、ぶり返しにくい身体づくり</div>
+
+          <div style="background:#faf9f4; padding:18px 16px; font-weight:700; color:#52584a; border-top:1px solid #e6e5dc; display:flex; align-items:center;">費用</div>
+          <div style="padding:18px 20px; color:#5d5d54; line-height:1.7; border-top:1px solid #e6e5dc; border-left:1px solid #e6e5dc;">健康保険の負担割合に応じたご負担</div>
+          <div style="padding:18px 20px; color:#34492a; line-height:1.7; font-weight:500; border-top:1px solid #e6e5dc; background:#f3f7ef;">メニューに応じた料金（施術前に必ずご案内します）</div>
+
+          <div style="background:#faf9f4; padding:18px 16px; font-weight:700; color:#52584a; border-top:1px solid #e6e5dc; display:flex; align-items:center;">通院の目安</div>
+          <div style="padding:18px 20px; color:#5d5d54; line-height:1.7; border-top:1px solid #e6e5dc; border-left:1px solid #e6e5dc;">症状が落ち着くまで</div>
+          <div style="padding:18px 20px; color:#34492a; line-height:1.7; font-weight:500; border-top:1px solid #e6e5dc; background:#f3f7ef;">計画にそって、改善まで効率よく</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ごあいさつ（全幅帯） ===================== -->
+  <section style="background:#eef3e8;">
+    <div class="inner" style="padding:66px 64px;">
+      <div style="display:flex; gap:52px; align-items:center;">
+        <div style="flex:none; position:relative;">
+          <div class="img-ph" style="width:280px; height:350px; border-radius:16px;">院長の写真</div>
+        </div>
+        <div style="flex:1;">
+          <div class="eyebrow">GREETING</div>
+          <div class="h-sec" style="font-size:27px; margin-top:12px; line-height:1.6;">「いつもの毎日を、<br>もう一度あなたの手に。」</div>
+          <div style="font-size:14.5px; line-height:2.05; color:#52584a; margin-top:20px;">たくさんの院の中から、このページをご覧いただきありがとうございます。痛みやしびれは、そのままにしておくと、少しずつ毎日の楽しみを奪っていきます。私たちは、目の前のつらさをやわらげるだけでなく、なぜその痛みが起きたのか——その原因にしっかり向き合うことを何より大切にしています。お一人おひとりの身体と暮らしに合わせて、ぶり返しにくい状態まで、じっくり寄り添っていきます。</div>
+          <div style="display:flex; align-items:flex-end; justify-content:flex-end; gap:12px; margin-top:24px;">
+            <span style="font-size:12px; color:#7a7a70;">院長</span>
+            <span style="font-size:21px; font-weight:700; color:#33372d;">氏名 ＿＿＿＿</span>
+          </div>
+          <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:10px;">
+            <span style="font-size:11px; color:#52584a; background:#fff; border-radius:5px; padding:5px 11px;">柔道整復師</span>
+            <span style="font-size:11px; color:#52584a; background:#fff; border-radius:5px; padding:5px 11px;">保有資格 ＿＿</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ムービー ===================== -->
+  <section>
+    <div class="inner" style="padding:64px 64px 40px; text-align:center;">
+      <div class="eyebrow">MOVIE</div>
+      <div class="h-sec" style="font-size:27px; margin-top:10px;">こもれび整骨院のご紹介ムービー</div>
+      <div style="position:relative; max-width:760px; margin:30px auto 0; border-radius:16px; overflow:hidden;">
+        <div class="img-ph" style="width:100%; height:430px;">サムネイル画像</div>
+        <div style="position:absolute; inset:0; background:rgba(20,28,16,.34); display:flex; align-items:center; justify-content:center;">
+          <div style="width:78px; height:78px; border-radius:50%; background:rgba(255,255,255,.94); display:flex; align-items:center; justify-content:center; box-shadow:0 8px 30px rgba(0,0,0,.3);">
+            <span style="margin-left:5px; border-left:22px solid #3f5d31; border-top:14px solid transparent; border-bottom:14px solid transparent;"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 医師推薦（全幅帯） ===================== -->
+  <section style="background:#faf9f4;">
+    <div class="inner" style="padding:64px 64px;">
+      <div style="text-align:center; margin-bottom:42px;">
+        <div class="eyebrow">RECOMMEND</div>
+        <div class="h-sec" style="font-size:28px; margin-top:10px; line-height:1.5;">医師や同業の先生方からも<br>信頼をいただいています</div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:26px;">
+        <div style="background:#fffefb; border:1px solid #ebeae2; border-radius:16px; padding:28px; display:flex; gap:22px;">
+          <div class="img-ph" style="width:130px; height:160px; flex:none; border-radius:12px;">写真</div>
+          <div style="flex:1;">
+            <div style="display:inline-block; font-size:11px; color:#5f8c47; font-weight:700; background:#eef3e8; padding:4px 10px; border-radius:5px;">整形外科クリニック院長</div>
+            <div style="font-size:20px; font-weight:700; color:#33372d; margin-top:10px;">結城 医師</div>
+            <div style="font-size:13px; line-height:1.9; color:#5d5d54; margin-top:12px;">身体のしくみをきちんと踏まえたうえで、一人ひとりに丁寧に向き合う施術が印象的です。医療の立場から見ても、安心しておすすめできる院だと感じています。</div>
+          </div>
+        </div>
+        <div style="background:#fffefb; border:1px solid #ebeae2; border-radius:16px; padding:28px; display:flex; gap:22px;">
+          <div class="img-ph" style="width:130px; height:160px; flex:none; border-radius:12px;">写真</div>
+          <div style="flex:1;">
+            <div style="display:inline-block; font-size:11px; color:#5f8c47; font-weight:700; background:#eef3e8; padding:4px 10px; border-radius:5px;">リハビリテーション科 理学療法士</div>
+            <div style="font-size:20px; font-weight:700; color:#33372d; margin-top:10px;">大森 先生</div>
+            <div style="font-size:13px; line-height:1.9; color:#5d5d54; margin-top:12px;">痛みの背景をきちんと見極め、その方に必要な施術を計画的に進める姿勢を信頼しています。自分自身の身体のケアでもお世話になっています。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== お客様の声 ===================== -->
+  <section>
+    <div class="inner" id="voice" style="padding:64px 64px 30px;">
+      <div style="text-align:center; margin-bottom:42px;">
+        <div class="eyebrow">VOICE</div>
+        <div class="h-sec" style="font-size:30px; margin-top:10px;">お客様の声</div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:26px;">
+        <div style="border:1px solid #ebeae2; border-radius:16px; overflow:hidden; background:#fffefb;">
+          <div class="img-ph" style="width:100%; height:190px;">お客様の声の写真</div>
+          <div style="padding:24px 26px;">
+            <div style="display:flex; gap:7px; flex-wrap:wrap; margin-bottom:14px;">
+              <span style="background:#5f8c47; color:#fff; font-size:11px; font-weight:700; padding:4px 11px; border-radius:5px;">長年の腰痛</span>
+            </div>
+            <div style="font-size:17px; font-weight:700; color:#34492a; line-height:1.65;">あきらめていた腰の痛みが、少しずつ軽くなりました</div>
+            <div style="font-size:13px; line-height:1.85; color:#6f6f66; margin-top:12px;">朝起き上がるのもつらい状態でしたが、計画的に通ううちに動ける範囲が広がっていきました。再発を防ぐためのケアまで教えてもらえて心強かったです。</div>
+            <div style="font-size:12px; color:#8a8a80; margin-top:16px;">50代・女性</div>
+          </div>
+        </div>
+        <div style="border:1px solid #ebeae2; border-radius:16px; overflow:hidden; background:#fffefb;">
+          <div class="img-ph" style="width:100%; height:190px;">お客様の声の写真</div>
+          <div style="padding:24px 26px;">
+            <div style="display:flex; gap:7px; flex-wrap:wrap; margin-bottom:14px;">
+              <span style="background:#5f8c47; color:#fff; font-size:11px; font-weight:700; padding:4px 11px; border-radius:5px;">肩こり</span>
+              <span style="background:#5f8c47; color:#fff; font-size:11px; font-weight:700; padding:4px 11px; border-radius:5px;">頭の重さ</span>
+            </div>
+            <div style="font-size:17px; font-weight:700; color:#34492a; line-height:1.65;">デスクワークの肩こりと、身体の使い方を見直せた</div>
+            <div style="font-size:13px; line-height:1.85; color:#6f6f66; margin-top:12px;">ずっと続いていた肩の重さの原因が、ふだんの姿勢にあると教わりました。施術と合わせてクセを直していくうちに、頭の重さまで楽になりました。</div>
+            <div style="font-size:12px; color:#8a8a80; margin-top:16px;">30代・男性</div>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:36px;">
+        <a href="#" style="display:inline-block; border:1.5px solid #5f8c47; color:#3f5d31; font-size:15px; font-weight:700; padding:15px 56px; border-radius:9px;">お客様の声をもっと見る →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 症状から探す（全幅帯） ===================== -->
+  <section style="background:#eef3e8;">
+    <div class="inner" id="symptoms" style="padding:64px 64px;">
+      <div style="text-align:center; margin-bottom:42px;">
+        <div class="eyebrow">SYMPTOMS</div>
+        <div class="h-sec" style="font-size:30px; margin-top:10px;">症状から探す</div>
+        <div style="font-size:14px; color:#5d7048; margin-top:12px;">気になる症状をお選びください。くわしい施術内容のページへご案内します。</div>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:14px;">
+
+        <div style="position:relative; height:158px; border-radius:6px; overflow:hidden; background:#cdd5c4;">
+          <div class="img-ph" style="position:absolute; inset:0; width:100%; height:100%;">腰の痛みの写真</div>
+          <div style="position:absolute; inset:0; background:linear-gradient(to top,rgba(22,30,16,.74) 0%,rgba(22,30,16,.34) 52%,rgba(22,30,16,.12) 100%); pointer-events:none;"></div>
+          <div style="position:absolute; top:12px; left:12px; width:14px; height:14px; border-top:2px solid rgba(255,255,255,.85); border-left:2px solid rgba(255,255,255,.85); pointer-events:none;"></div>
+          <div style="position:absolute; left:18px; bottom:16px; right:16px; pointer-events:none;">
+            <div style="font-size:11px; color:rgba(255,255,255,.82); line-height:1.5; margin-bottom:5px;">腰痛 / ぎっくり腰 / 椎間板ヘルニア / 坐骨神経痛</div>
+            <div style="font-size:18px; font-weight:700; color:#fff; line-height:1.35; text-shadow:0 1px 4px rgba(0,0,0,.3);">腰の痛み</div>
+          </div>
+        </div>
+
+        <div style="position:relative; height:158px; border-radius:6px; overflow:hidden; background:#cdd5c4;">
+          <div class="img-ph" style="position:absolute; inset:0; width:100%; height:100%;">肩の痛み・こりの写真</div>
+          <div style="position:absolute; inset:0; background:linear-gradient(to top,rgba(22,30,16,.74) 0%,rgba(22,30,16,.34) 52%,rgba(22,30,16,.12) 100%); pointer-events:none;"></div>
+          <div style="position:absolute; top:12px; left:12px; width:14px; height:14px; border-top:2px solid rgba(255,255,255,.85); border-left:2px solid rgba(255,255,255,.85); pointer-events:none;"></div>
+          <div style="position:absolute; left:18px; bottom:16px; right:16px; pointer-events:none;">
+            <div style="font-size:11px; color:rgba(255,255,255,.82); line-height:1.5; margin-bottom:5px;">肩こり / 四十肩・五十肩</div>
+            <div style="font-size:18px; font-weight:700; color:#fff; line-height:1.35; text-shadow:0 1px 4px rgba(0,0,0,.3);">肩の痛み・こり</div>
+          </div>
+        </div>
+
+        <div style="position:relative; height:158px; border-radius:6px; overflow:hidden; background:#cdd5c4;">
+          <div class="img-ph" style="position:absolute; inset:0; width:100%; height:100%;">手・腕・指の痛みの写真</div>
+          <div style="position:absolute; inset:0; background:linear-gradient(to top,rgba(22,30,16,.74) 0%,rgba(22,30,16,.34) 52%,rgba(22,30,16,.12) 100%); pointer-events:none;"></div>
+          <div style="position:absolute; top:12px; left:12px; width:14px; height:14px; border-top:2px solid rgba(255,255,255,.85); border-left:2px solid rgba(255,255,255,.85); pointer-events:none;"></div>
+          <div style="position:absolute; left:18px; bottom:16px; right:16px; pointer-events:none;">
+            <div style="font-size:11px; color:rgba(255,255,255,.82); line-height:1.5; margin-bottom:5px;">腱鞘炎 / ばね指</div>
+            <div style="font-size:18px; font-weight:700; color:#fff; line-height:1.35; text-shadow:0 1px 4px rgba(0,0,0,.3);">手・腕・指の痛み</div>
+          </div>
+        </div>
+
+        <div style="position:relative; height:158px; border-radius:6px; overflow:hidden; background:#cdd5c4;">
+          <div class="img-ph" style="position:absolute; inset:0; width:100%; height:100%;">首の痛みの写真</div>
+          <div style="position:absolute; inset:0; background:linear-gradient(to top,rgba(22,30,16,.74) 0%,rgba(22,30,16,.34) 52%,rgba(22,30,16,.12) 100%); pointer-events:none;"></div>
+          <div style="position:absolute; top:12px; left:12px; width:14px; height:14px; border-top:2px solid rgba(255,255,255,.85); border-left:2px solid rgba(255,255,255,.85); pointer-events:none;"></div>
+          <div style="position:absolute; left:18px; bottom:16px; right:16px; pointer-events:none;">
+            <div style="font-size:11px; color:rgba(255,255,255,.82); line-height:1.5; margin-bottom:5px;">首こり / 寝違え</div>
+            <div style="font-size:18px; font-weight:700; color:#fff; line-height:1.35; text-shadow:0 1px 4px rgba(0,0,0,.3);">首の痛み</div>
+          </div>
+        </div>
+
+        <div style="position:relative; height:158px; border-radius:6px; overflow:hidden; background:#cdd5c4;">
+          <div class="img-ph" style="position:absolute; inset:0; width:100%; height:100%;">脚のゆがみの写真</div>
+          <div style="position:absolute; inset:0; background:linear-gradient(to top,rgba(22,30,16,.74) 0%,rgba(22,30,16,.34) 52%,rgba(22,30,16,.12) 100%); pointer-events:none;"></div>
+          <div style="position:absolute; top:12px; left:12px; width:14px; height:14px; border-top:2px solid rgba(255,255,255,.85); border-left:2px solid rgba(255,255,255,.85); pointer-events:none;"></div>
+          <div style="position:absolute; left:18px; bottom:16px; right:16px; pointer-events:none;">
+            <div style="font-size:11px; color:rgba(255,255,255,.82); line-height:1.5; margin-bottom:5px;">O脚・X脚</div>
+            <div style="font-size:18px; font-weight:700; color:#fff; line-height:1.35; text-shadow:0 1px 4px rgba(0,0,0,.3);">脚のゆがみ</div>
+          </div>
+        </div>
+
+        <div style="position:relative; height:158px; border-radius:6px; overflow:hidden; background:#cdd5c4;">
+          <div class="img-ph" style="position:absolute; inset:0; width:100%; height:100%;">骨盤矯正の写真</div>
+          <div style="position:absolute; inset:0; background:linear-gradient(to top,rgba(22,30,16,.74) 0%,rgba(22,30,16,.34) 52%,rgba(22,30,16,.12) 100%); pointer-events:none;"></div>
+          <div style="position:absolute; top:12px; left:12px; width:14px; height:14px; border-top:2px solid rgba(255,255,255,.85); border-left:2px solid rgba(255,255,255,.85); pointer-events:none;"></div>
+          <div style="position:absolute; left:18px; bottom:16px; right:16px; pointer-events:none;">
+            <div style="font-size:11px; color:rgba(255,255,255,.82); line-height:1.5; margin-bottom:5px;">産後の骨盤ケアにも</div>
+            <div style="font-size:18px; font-weight:700; color:#fff; line-height:1.35; text-shadow:0 1px 4px rgba(0,0,0,.3);">骨盤矯正</div>
+          </div>
+        </div>
+
+        <div style="position:relative; height:158px; border-radius:6px; overflow:hidden; background:#cdd5c4;">
+          <div class="img-ph" style="position:absolute; inset:0; width:100%; height:100%;">妊娠中の不調の写真</div>
+          <div style="position:absolute; inset:0; background:linear-gradient(to top,rgba(22,30,16,.74) 0%,rgba(22,30,16,.34) 52%,rgba(22,30,16,.12) 100%); pointer-events:none;"></div>
+          <div style="position:absolute; top:12px; left:12px; width:14px; height:14px; border-top:2px solid rgba(255,255,255,.85); border-left:2px solid rgba(255,255,255,.85); pointer-events:none;"></div>
+          <div style="position:absolute; left:18px; bottom:16px; right:16px; pointer-events:none;">
+            <div style="font-size:11px; color:rgba(255,255,255,.82); line-height:1.5; margin-bottom:5px;">妊娠中の腰痛・むくみ など</div>
+            <div style="font-size:18px; font-weight:700; color:#fff; line-height:1.35; text-shadow:0 1px 4px rgba(0,0,0,.3);">マタニティの不調</div>
+          </div>
+        </div>
+
+        <div style="position:relative; height:158px; border-radius:6px; overflow:hidden; background:#cdd5c4;">
+          <div class="img-ph" style="position:absolute; inset:0; width:100%; height:100%;">女性に多い症状の写真</div>
+          <div style="position:absolute; inset:0; background:linear-gradient(to top,rgba(22,30,16,.74) 0%,rgba(22,30,16,.34) 52%,rgba(22,30,16,.12) 100%); pointer-events:none;"></div>
+          <div style="position:absolute; top:12px; left:12px; width:14px; height:14px; border-top:2px solid rgba(255,255,255,.85); border-left:2px solid rgba(255,255,255,.85); pointer-events:none;"></div>
+          <div style="position:absolute; left:18px; bottom:16px; right:16px; pointer-events:none;">
+            <div style="font-size:11px; color:rgba(255,255,255,.82); line-height:1.5; margin-bottom:5px;">冷え・むくみ など</div>
+            <div style="font-size:18px; font-weight:700; color:#fff; line-height:1.35; text-shadow:0 1px 4px rgba(0,0,0,.3);">女性に多いお悩み</div>
+          </div>
+        </div>
+
+      </div>
+      <div style="text-align:center; margin-top:36px;">
+        <a href="#" style="display:inline-block; background:#5f8c47; color:#fff; font-size:15px; font-weight:700; padding:15px 56px; border-radius:9px; box-shadow:0 6px 20px rgba(95,140,71,.28);">症状一覧をすべて見る →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== お知らせ ===================== -->
+  <section>
+    <div class="inner" id="blog" style="padding:64px 64px;">
+      <div style="text-align:center; margin-bottom:42px;">
+        <div class="eyebrow">BLOG</div>
+        <div class="h-sec" style="font-size:28px; margin-top:10px;">お知らせ・コラム</div>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:22px;">
+        <a href="#" style="border:1px solid #ebeae2; border-radius:14px; overflow:hidden; background:#fffefb; display:block;">
+          <div class="img-ph" style="width:100%; height:150px;">記事のアイキャッチ</div>
+          <div style="padding:18px 20px;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span style="font-size:11px; color:#5f8c47; font-weight:700;">2024.12.07</span>
+              <span style="font-size:10px; color:#8a8a80; background:#f4f2ea; padding:2px 8px; border-radius:4px;">お知らせ</span>
+            </div>
+            <div style="font-size:14px; line-height:1.65; color:#34492a; font-weight:700; margin-top:10px;">年末年始の休診日についてのご案内</div>
+          </div>
+        </a>
+        <a href="#" style="border:1px solid #ebeae2; border-radius:14px; overflow:hidden; background:#fffefb; display:block;">
+          <div class="img-ph" style="width:100%; height:150px;">記事のアイキャッチ</div>
+          <div style="padding:18px 20px;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span style="font-size:11px; color:#5f8c47; font-weight:700;">2024.11.19</span>
+              <span style="font-size:10px; color:#8a8a80; background:#f4f2ea; padding:2px 8px; border-radius:4px;">コラム</span>
+            </div>
+            <div style="font-size:14px; line-height:1.65; color:#34492a; font-weight:700; margin-top:10px;">寒い季節に増える、肩や腰のこわばり対策</div>
+          </div>
+        </a>
+        <a href="#" style="border:1px solid #ebeae2; border-radius:14px; overflow:hidden; background:#fffefb; display:block;">
+          <div class="img-ph" style="width:100%; height:150px;">記事のアイキャッチ</div>
+          <div style="padding:18px 20px;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span style="font-size:11px; color:#5f8c47; font-weight:700;">2024.10.26</span>
+              <span style="font-size:10px; color:#8a8a80; background:#f4f2ea; padding:2px 8px; border-radius:4px;">コラム</span>
+            </div>
+            <div style="font-size:14px; line-height:1.65; color:#34492a; font-weight:700; margin-top:10px;">デスクワークの方へ。座り姿勢を整える3つのコツ</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== アクセス・診療時間（全幅帯） ===================== -->
+  <section style="background:#eef3e8;">
+    <div class="inner" style="padding:64px 64px;">
+      <div style="text-align:center; margin-bottom:44px;">
+        <div class="eyebrow">ACCESS</div>
+        <div class="h-sec" style="font-size:30px; margin-top:10px;">アクセス・診療時間</div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:30px;">
+        <div>
+          <div style="border:1px solid #d6ddcb; border-radius:12px; overflow:hidden; background:#fffefb; font-size:14px; color:#5d6b50;">
+            <div style="display:grid; grid-template-columns:1.7fr repeat(7,1fr); background:#dce6d0; color:#3f5d31; font-weight:700; text-align:center;">
+              <span style="padding:14px 4px; text-align:left; padding-left:22px;">診療時間</span>
+              <span style="padding:14px 4px;">月</span><span style="padding:14px 4px;">火</span><span style="padding:14px 4px;">水</span><span style="padding:14px 4px;">木</span><span style="padding:14px 4px;">金</span><span style="padding:14px 4px;">土</span><span style="padding:14px 4px; color:#c08a6a;">日・祝</span>
+            </div>
+            <div style="display:grid; grid-template-columns:1.7fr repeat(7,1fr); text-align:center; border-top:1px solid #e2e8d8; align-items:center;">
+              <span style="padding:16px 4px; text-align:left; padding-left:22px;"><b style="color:#3f5d31; margin-right:10px;">午前</b>9:00 – 12:30</span>
+              <span style="padding:16px 4px;">●</span><span style="padding:16px 4px;">●</span><span style="padding:16px 4px;">●</span><span style="padding:16px 4px;">●</span><span style="padding:16px 4px;">●</span><span style="padding:16px 4px;">●</span><span style="padding:16px 4px; color:#c4b3a6;">―</span>
+            </div>
+            <div style="display:grid; grid-template-columns:1.7fr repeat(7,1fr); text-align:center; border-top:1px solid #e2e8d8; align-items:center;">
+              <span style="padding:16px 4px; text-align:left; padding-left:22px;"><b style="color:#3f5d31; margin-right:10px;">午後</b>15:00 – 19:00</span>
+              <span style="padding:16px 4px;">●</span><span style="padding:16px 4px;">●</span><span style="padding:16px 4px;">●</span><span style="padding:16px 4px;">●</span><span style="padding:16px 4px;">●</span><span style="padding:16px 4px;">▲</span><span style="padding:16px 4px; color:#c4b3a6;">―</span>
+            </div>
+          </div>
+          <div style="font-size:12.5px; color:#7a8a6a; margin-top:11px; line-height:1.7;">▲ 土曜の午後は 〜17:00 まで　／　休診：日曜・祝日　／　完全予約制（WEB・お電話で承ります）</div>
+        </div>
+        <div style="display:flex; gap:30px; align-items:stretch;">
+          <div style="flex:1.4;">
+            <iframe title="こもれび整骨院 地図（サンプル）" src="https://maps.google.com/maps?q=35.681236,139.767125&z=15&output=embed" style="width:100%; height:340px; border:0; border-radius:12px; display:block;" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          </div>
+          <div style="flex:1; background:#fffefb; border:1px solid #d6ddcb; border-radius:12px; padding:30px 32px; display:flex; flex-direction:column; justify-content:center;">
+            <div style="font-size:20px; font-weight:700; color:#3f5d31; letter-spacing:.06em;">こもれび整骨院</div>
+            <div style="margin-top:18px; font-size:14px; line-height:1.6; color:#5d6b50;">
+              <div style="display:flex; gap:16px; padding:13px 0; border-bottom:1px solid #e2e8d8;"><span style="flex:none; width:64px; color:#7a8a6a; font-weight:700;">住所</span><span>〇〇県〇〇市 〇〇 〇-〇-〇</span></div>
+              <div style="display:flex; gap:16px; padding:13px 0; border-bottom:1px solid #e2e8d8;"><span style="flex:none; width:64px; color:#7a8a6a; font-weight:700;">アクセス</span><span>最寄駅から徒歩すぐ。雨の日でも通いやすい立地です。</span></div>
+              <div style="display:flex; gap:16px; padding:13px 0;"><span style="flex:none; width:64px; color:#7a8a6a; font-weight:700;">駐車場</span><span>近隣にコインパーキングあり</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CTA 帯（全幅） ===================== -->
+  <section id="cta" style="background:#3f5d31;">
+    <div class="inner" style="padding:54px 64px; text-align:center;">
+      <div class="h-sec" style="font-size:26px; color:#fff; line-height:1.6;">まずは、お気軽にご相談ください</div>
+      <div style="font-size:14px; color:#cdddc0; margin-top:14px; line-height:1.8;">初回はお身体の状態をうかがい、改善までの通院の目安をお伝えします。<br>完全予約制／平日 夜7時まで</div>
+      <div style="display:flex; gap:16px; justify-content:center; margin-top:30px;">
+        <a href="#" style="background:#fff; color:#3f5d31; font-size:16px; font-weight:700; padding:16px 40px; border-radius:9px;">かんたんWEB予約 →</a>
+        <a href="tel:00-0000-0000" style="border:1.5px solid rgba(255,255,255,.6); color:#fff; font-size:16px; font-weight:700; padding:16px 34px; border-radius:9px;">☎ 00-0000-0000</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== フッター（全幅帯） ===================== -->
+  <footer style="background:#eef3e8;">
+    <div class="inner" style="padding:40px 64px 30px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px;">
+        <div style="font-size:21px; font-weight:700; color:#3f5d31; letter-spacing:.1em;">こもれび整骨院</div>
+        <nav style="display:flex; gap:24px; flex-wrap:wrap;">
+          <a href="#reason" style="font-size:12.5px; color:#6a7a5a;">当院の強み</a>
+          <a href="#feature" style="font-size:12.5px; color:#6a7a5a;">特徴</a>
+          <a href="#" style="font-size:12.5px; color:#6a7a5a;">保険・自費のちがい</a>
+          <a href="#symptoms" style="font-size:12.5px; color:#6a7a5a;">症状から探す</a>
+          <a href="#voice" style="font-size:12.5px; color:#6a7a5a;">お客様の声</a>
+          <a href="#blog" style="font-size:12.5px; color:#6a7a5a;">お知らせ</a>
+          <a href="#" style="font-size:12.5px; color:#6a7a5a;">院のご紹介</a>
+          <a href="#" style="font-size:12.5px; color:#6a7a5a;">アクセス</a>
+        </nav>
+      </div>
+      <div style="margin-top:24px; padding-top:18px; border-top:1px solid #d6ddcb; font-size:11px; color:#9aa888;">© こもれび整骨院</div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

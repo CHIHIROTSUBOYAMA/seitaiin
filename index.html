@@ -28,12 +28,64 @@
   .inner{ max-width:1180px; margin:0 auto; }
 
   /* eyebrow + heading helpers */
-  .eyebrow{ font-size:12px; letter-spacing:.22em; color:#8aa873; font-weight:700; }
+  .eyebrow{ display:none; }
   .h-sec{ font-family:'Zen Maru Gothic',sans-serif; font-weight:700; color:#33372d; }
 
   .dashed{
     background-image:repeating-linear-gradient(135deg,#c49a6c 0,#c49a6c 3px,transparent 3px,transparent 7px);
     background-repeat:no-repeat; background-position:0 100%;
+  }
+
+  /* ヘッダーのWEB予約ボタン（カレンダー型） */
+  .btn-reserve{
+    position:relative; display:inline-flex; flex-direction:column; align-items:center; justify-content:center;
+    margin-top:6px; padding:17px 28px 12px;
+    background:#fffefb; border:2px solid #5f8c47; border-radius:12px;
+    box-shadow:0 6px 16px rgba(95,140,71,.24);
+    transition:transform .16s ease, box-shadow .16s ease;
+  }
+  .btn-reserve:hover{ transform:translateY(-2px); box-shadow:0 11px 24px rgba(95,140,71,.34); }
+  /* 上部の見出し帯 */
+  .btn-reserve .head{ position:absolute; top:0; left:0; right:0; height:12px; background:#5f8c47; border-radius:9px 9px 0 0; }
+  /* リング（2つ） */
+  .btn-reserve::before, .btn-reserve::after{
+    content:""; position:absolute; top:-6px; width:5px; height:12px; border-radius:3px;
+    background:#3f5d31; z-index:1;
+  }
+  .btn-reserve::before{ left:30%; }
+  .btn-reserve::after{ right:30%; }
+  .btn-reserve .cap{ font-size:9px; font-weight:500; color:#8a9a78; letter-spacing:.1em; }
+  .btn-reserve .lbl{ font-size:15px; font-weight:700; letter-spacing:.06em; color:#3f5d31; }
+
+  /* ===== エントランスアニメーション ===== */
+  /* スクロールで現れる要素：初期はわずかに下＆透明 */
+  .reveal{ opacity:0; transform:translateY(26px); transition:opacity .8s cubic-bezier(.22,.61,.36,1), transform .8s cubic-bezier(.22,.61,.36,1); will-change:opacity,transform; }
+  .reveal.in{ opacity:1; transform:none; }
+
+  /* ヘッダー：上からすっと降りる（読み込み時） */
+  .anim-header{ opacity:0; transform:translateY(-100%); }
+  .anim-header.in{ opacity:1; transform:none; transition:opacity .7s ease, transform .7s cubic-bezier(.22,.61,.36,1); }
+
+  /* ヒーロー画像：ゆっくり寄る（Ken Burns風）＋フェード */
+  @keyframes heroZoom{ from{ transform:scale(1.08); } to{ transform:scale(1); } }
+  @keyframes heroFade{ from{ opacity:0; } to{ opacity:1; } }
+  .anim-hero-img{ transform-origin:center bottom; animation:heroFade 1.2s ease both, heroZoom 7s ease-out both; }
+
+  /* ヒーローのお知らせバッジ */
+  .anim-hero-badge{ opacity:0; transform:translateY(-10px); animation:badgeIn .7s ease .5s both; }
+  @keyframes badgeIn{ to{ opacity:1; transform:none; } }
+
+  /* ヒーローのコピー：読み込み時に下からフェード（子要素を順番に） */
+  .anim-hero-copy > *{ opacity:0; transform:translateY(20px); animation:heroCopyIn .9s cubic-bezier(.22,.61,.36,1) both; }
+  .anim-hero-copy > *:nth-child(1){ animation-delay:.55s; }
+  .anim-hero-copy > *:nth-child(2){ animation-delay:.7s; }
+  .anim-hero-copy > *:nth-child(3){ animation-delay:.85s; }
+  @keyframes heroCopyIn{ to{ opacity:1; transform:none; } }
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal,.anim-header,.anim-hero-img,.anim-hero-badge,.anim-hero-copy > *{
+      opacity:1 !important; transform:none !important; animation:none !important; transition:none !important;
+    }
   }
 </style>
 </head>
@@ -41,7 +93,7 @@
 <div class="shell">
 
   <!-- ===================== ヘッダー（全幅） ===================== -->
-  <header style="position:sticky; top:0; z-index:50; background:rgba(255,254,251,.94); backdrop-filter:blur(8px); border-bottom:1px solid #ecebe3;">
+  <header class="anim-header" style="position:sticky; top:0; z-index:50; background:rgba(255,254,251,.94); backdrop-filter:blur(8px); border-bottom:1px solid #ecebe3;">
     <div style="display:flex; align-items:center; justify-content:space-between; padding:16px 48px;">
       <div style="display:flex; align-items:baseline; gap:14px;">
         <div>
@@ -57,16 +109,20 @@
           <div style="font-size:10px; color:#8a8a80; letter-spacing:.02em;">完全予約制／平日 夜7時まで</div>
           <div style="font-size:21px; font-weight:700; color:#3f5d31;">00-0000-0000</div>
         </div>
-        <a href="#cta" style="background:#5f8c47; color:#fff; font-size:14px; font-weight:700; padding:13px 24px; border-radius:8px; box-shadow:0 4px 14px rgba(95,140,71,.32);">WEB予約</a>
+        <a href="#cta" class="btn-reserve">
+          <span class="head"></span>
+          <span class="cap">24時間受付OK</span>
+          <span class="lbl">WEB予約</span>
+        </a>
       </div>
     </div>
   </header>
 
   <!-- ===================== ヒーロー（全幅・画像はcoverで配置） ===================== -->
   <section style="position:relative; padding:0;">
-    <img src="360_F_517405843_gUI7e6zp8DrjWAcKVP2L9vbxANKBZ8Lz.jpg" alt="こもれび整骨院の施術風景" style="width:100%; height:700px; object-fit:cover; object-position:center 72%; display:block;">
+    <img class="anim-hero-img" src="360_F_517405843_gUI7e6zp8DrjWAcKVP2L9vbxANKBZ8Lz.jpg" alt="こもれび整骨院の施術風景" style="width:100%; height:700px; object-fit:cover; object-position:center 72%; display:block;">
     <!-- お知らせ（ヒーロー画像の上に浮かせる） -->
-    <a href="#blog" style="position:absolute; top:24px; right:32px; z-index:5; display:inline-flex; align-items:center; gap:12px; max-width:92%; background:rgba(255,254,251,.92); backdrop-filter:blur(6px); border-radius:999px; padding:7px 18px 7px 7px; box-shadow:0 8px 24px rgba(20,28,16,.22); font-size:13px; color:#4f5f42; white-space:nowrap;">
+    <a href="#blog" class="anim-hero-badge" style="position:absolute; top:24px; right:32px; z-index:5; display:inline-flex; align-items:center; gap:12px; max-width:92%; background:rgba(255,254,251,.92); backdrop-filter:blur(6px); border-radius:999px; padding:7px 18px 7px 7px; box-shadow:0 8px 24px rgba(20,28,16,.22); font-size:13px; color:#4f5f42; white-space:nowrap;">
       <span style="flex:none; background:#5f8c47; color:#fff; font-size:11px; font-weight:700; padding:4px 13px; border-radius:999px; letter-spacing:.04em;">お知らせ</span>
       <span style="font-weight:500; overflow:hidden; text-overflow:ellipsis;">年末年始の休診日のご案内を掲載しました</span>
       <span style="flex:none; font-size:12px; color:#7a8a6a;">2024.12.07 →</span>
@@ -83,7 +139,7 @@
       </svg>
     </div>
     <div class="inner">
-      <div style="min-height:300px; padding:48px 56px; text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+      <div class="anim-hero-copy" style="min-height:300px; padding:48px 56px; text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center;">
         <div style="display:inline-block; font-size:13px; color:#5e7a48; font-weight:700; border-bottom:2px solid #cfe0bf; padding-bottom:2px;">こもれび整骨院が大切にしていること</div>
         <div style="font-size:28px; font-weight:900; color:#33372d; line-height:1.5; margin-top:16px;">その場しのぎで終わらせない、<br>原因に向き合う施術を</div>
         <div style="font-size:15px; line-height:1.9; color:#5a5a52; max-width:680px; margin-top:16px;">痛みの出ている場所だけを診るのではなく、その痛みを引き起こしている姿勢のクセや日々の習慣までしっかり確認。あなたの身体に合わせた施術で、不調のもとそのものを整えていきます。</div>
@@ -96,12 +152,12 @@
     <div class="inner" id="reason" style="padding:74px 64px 24px;">
       <div style="text-align:center; margin-bottom:48px;">
         <div class="eyebrow">REASON</div>
-        <div class="h-sec" style="font-size:30px; margin-top:10px;">こもれび整骨院が選ばれる理由</div>
+        <div class="h-sec" style="font-size:34px; margin-top:10px;">こもれび整骨院が選ばれる理由</div>
       </div>
 
       <div style="display:flex; gap:48px; align-items:stretch; margin-bottom:46px; flex-direction:row;">
         <div style="flex:none; width:440px; position:relative;">
-          <div class="img-ph" style="width:440px; height:100%; min-height:280px; border-radius:14px;">施術風景の写真</div>
+          <img src="reason01.jpg" alt="施術風景" style="width:440px; height:100%; min-height:280px; object-fit:cover; border-radius:14px; display:block;">
         </div>
         <div style="flex:1; min-height:280px; display:flex; flex-direction:column; justify-content:center; position:relative; overflow:hidden; text-align:right;">
           <div aria-hidden="true" style="position:absolute; right:-12px; top:50%; transform:translateY(-50%); font-size:170px; font-weight:700; line-height:1; color:#e3eed9; z-index:0; pointer-events:none; user-select:none;">01</div>
@@ -146,8 +202,7 @@
       <div style="position:relative; background:#f7efe4; border-radius:20px; padding:48px 52px; overflow:hidden;">
         <div style="position:absolute; top:-40px; right:-30px; width:200px; height:200px; border-radius:50%; background:#f1e3d0; opacity:.6;"></div>
         <div style="position:relative; text-align:center; margin-bottom:34px;">
-          <div style="font-size:12px; letter-spacing:.22em; color:#c49a6c; font-weight:700;">CHECK LIST</div>
-          <div class="h-sec" style="font-size:26px; color:#b5703a; margin-top:10px;">こんなお悩み、ありませんか？</div>
+          <div class="h-sec" style="font-size:30px; color:#b5703a; margin-top:10px;">こんなお悩み、ありませんか？</div>
         </div>
         <div style="position:relative; max-width:680px; margin:0 auto; display:flex; flex-direction:column; gap:14px;">
           <div style="display:flex; gap:18px; align-items:center; background:#fff; border-radius:13px; padding:20px 26px; box-shadow:0 4px 16px rgba(150,110,60,.07);">
@@ -173,47 +228,72 @@
     <div class="inner" id="feature" style="padding:54px 64px 30px;">
       <div style="text-align:center; margin-bottom:44px;">
         <div class="eyebrow">FEATURE</div>
-        <div class="h-sec" style="font-size:30px; margin-top:10px;">こもれび整骨院の特徴</div>
+        <div class="h-sec" style="font-size:34px; margin-top:10px;">こもれび整骨院の特徴</div>
       </div>
       <div style="display:grid; grid-template-columns:1.15fr 1fr 1fr; grid-template-rows:1fr 1fr; gap:18px;">
-        <div style="grid-row:1 / span 2; background:#e3efd9; border-radius:20px; padding:42px 40px; display:flex; flex-direction:column; justify-content:center;">
-          <div style="font-size:12px; letter-spacing:.16em; color:#6f8a5c; font-weight:700;">ATMOSPHERE</div>
-          <div class="dashed" style="font-size:34px; font-weight:700; color:#33372d; line-height:1.4; margin-top:14px; align-self:flex-start; padding-bottom:6px; background-size:100% 9px;">話しやすい空気</div>
-          <div style="font-size:14px; line-height:1.95; color:#5d6b50; margin-top:22px;">ちょっとした不安も気軽に口にできる、おだやかな院内です。スタッフ一同、笑顔でお出迎えします。小さなお悩みも遠慮なくお聞かせください。</div>
+        <div style="grid-row:1 / span 2; background:#fffefb; border:1px solid #ebeae2; border-radius:20px; padding:42px 40px; display:flex; flex-direction:column; justify-content:center; position:relative; overflow:hidden;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#e1ebd4" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:absolute; right:-26px; bottom:-26px; width:214px; height:214px; z-index:0; pointer-events:none;">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+          <div style="position:relative; z-index:1; display:flex; flex-direction:column;">
+            <div style="font-size:12px; letter-spacing:.16em; color:#6f8a5c; font-weight:700;">ATMOSPHERE</div>
+            <div class="dashed" style="font-size:34px; font-weight:700; color:#33372d; line-height:1.4; margin-top:14px; align-self:flex-start; padding-bottom:6px; background-size:100% 9px;">話しやすい空気</div>
+            <div style="font-size:14px; line-height:1.95; color:#5d6b50; margin-top:22px;">ちょっとした不安も気軽に口にできる、おだやかな院内です。スタッフ一同、笑顔でお出迎えします。小さなお悩みも遠慮なくお聞かせください。</div>
+          </div>
         </div>
 
-        <div style="background:#e8f1e0; border-radius:16px; padding:26px 28px;">
-          <div style="font-size:13px; font-weight:700; color:#6f8a5c;">予約</div>
-          <div style="display:flex; align-items:baseline; gap:4px; margin-top:8px; flex-wrap:nowrap;">
-            <span class="dashed" style="font-size:32px; font-weight:700; color:#33372d; line-height:1.2; white-space:nowrap; padding-bottom:5px; background-size:100% 8px;">完全予約制</span>
+        <div style="background:#fffefb; border:1px solid #ebeae2; border-radius:16px; padding:26px 28px; position:relative; overflow:hidden;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#e1ebd4" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:absolute; right:-12px; bottom:-14px; width:106px; height:106px; z-index:0; pointer-events:none;">
+            <rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <div style="position:relative; z-index:1;">
+            <div style="font-size:13px; font-weight:700; color:#6f8a5c;">予約</div>
+            <div style="display:flex; align-items:baseline; gap:4px; margin-top:8px; flex-wrap:nowrap;">
+              <span class="dashed" style="font-size:32px; font-weight:700; color:#33372d; line-height:1.2; white-space:nowrap; padding-bottom:5px; background-size:100% 8px;">完全予約制</span>
+            </div>
+            <div style="font-size:12.5px; line-height:1.8; color:#5d6b50; margin-top:16px;">お待たせしません。ご予約の時間にしっかり向き合います。</div>
           </div>
-          <div style="font-size:12.5px; line-height:1.8; color:#5d6b50; margin-top:16px;">お待たせしません。ご予約の時間にしっかり向き合います。</div>
         </div>
 
-        <div style="background:#e8f1e0; border-radius:16px; padding:26px 28px;">
-          <div style="font-size:13px; font-weight:700; color:#6f8a5c;">受付</div>
-          <div style="display:flex; align-items:baseline; gap:4px; margin-top:8px; flex-wrap:nowrap;">
-            <span class="dashed" style="font-size:32px; font-weight:700; color:#33372d; line-height:1.2; white-space:nowrap; padding-bottom:5px; background-size:100% 8px;">夜7時</span>
-            <span style="font-size:16px; font-weight:700; color:#5f8c47;">まで</span>
+        <div style="background:#fffefb; border:1px solid #ebeae2; border-radius:16px; padding:26px 28px; position:relative; overflow:hidden;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#e1ebd4" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:absolute; right:-12px; bottom:-14px; width:106px; height:106px; z-index:0; pointer-events:none;">
+            <circle cx="12" cy="12" r="9"></circle><polyline points="12 7.5 12 12 15 14"></polyline>
+          </svg>
+          <div style="position:relative; z-index:1;">
+            <div style="font-size:13px; font-weight:700; color:#6f8a5c;">受付</div>
+            <div style="display:flex; align-items:baseline; gap:4px; margin-top:8px; flex-wrap:nowrap;">
+              <span class="dashed" style="font-size:32px; font-weight:700; color:#33372d; line-height:1.2; white-space:nowrap; padding-bottom:5px; background-size:100% 8px;">夜7時</span>
+              <span style="font-size:16px; font-weight:700; color:#5f8c47;">まで</span>
+            </div>
+            <div style="font-size:12.5px; line-height:1.8; color:#5d6b50; margin-top:16px;">お仕事帰りでも立ち寄りやすい受付時間です。</div>
           </div>
-          <div style="font-size:12.5px; line-height:1.8; color:#5d6b50; margin-top:16px;">お仕事帰りでも立ち寄りやすい受付時間です。</div>
         </div>
 
-        <div style="background:#e8f1e0; border-radius:16px; padding:26px 28px;">
-          <div style="font-size:13px; font-weight:700; color:#6f8a5c;">アクセス</div>
-          <div style="display:flex; align-items:baseline; gap:4px; margin-top:8px; flex-wrap:nowrap;">
-            <span class="dashed" style="font-size:32px; font-weight:700; color:#33372d; line-height:1.2; white-space:nowrap; padding-bottom:5px; background-size:100% 8px;">駅チカ</span>
+        <div style="background:#fffefb; border:1px solid #ebeae2; border-radius:16px; padding:26px 28px; position:relative; overflow:hidden;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#e1ebd4" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:absolute; right:-10px; bottom:-14px; width:104px; height:104px; z-index:0; pointer-events:none;">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <div style="position:relative; z-index:1;">
+            <div style="font-size:13px; font-weight:700; color:#6f8a5c;">アクセス</div>
+            <div style="display:flex; align-items:baseline; gap:4px; margin-top:8px; flex-wrap:nowrap;">
+              <span class="dashed" style="font-size:32px; font-weight:700; color:#33372d; line-height:1.2; white-space:nowrap; padding-bottom:5px; background-size:100% 8px;">駅チカ</span>
+            </div>
+            <div style="font-size:12.5px; line-height:1.8; color:#5d6b50; margin-top:16px;">駅から近く、雨の日でも足を運びやすい場所です。</div>
           </div>
-          <div style="font-size:12.5px; line-height:1.8; color:#5d6b50; margin-top:16px;">駅から近く、雨の日でも足を運びやすい場所です。</div>
         </div>
 
-        <div style="background:#e8f1e0; border-radius:16px; padding:26px 28px;">
-          <div style="font-size:13px; font-weight:700; color:#6f8a5c;">プライバシー</div>
-          <div style="display:flex; align-items:baseline; gap:4px; margin-top:8px; flex-wrap:nowrap;">
-            <span class="dashed" style="font-size:32px; font-weight:700; color:#33372d; line-height:1.2; white-space:nowrap; padding-bottom:5px; background-size:100% 8px;">半個室</span>
-            <span style="font-size:16px; font-weight:700; color:#5f8c47;">で安心</span>
+        <div style="background:#fffefb; border:1px solid #ebeae2; border-radius:16px; padding:26px 28px; position:relative; overflow:hidden;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#e1ebd4" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:absolute; right:-12px; bottom:-14px; width:104px; height:104px; z-index:0; pointer-events:none;">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11.5 14.5 16 9.5"></polyline>
+          </svg>
+          <div style="position:relative; z-index:1;">
+            <div style="font-size:13px; font-weight:700; color:#6f8a5c;">プライバシー</div>
+            <div style="display:flex; align-items:baseline; gap:4px; margin-top:8px; flex-wrap:nowrap;">
+              <span class="dashed" style="font-size:32px; font-weight:700; color:#33372d; line-height:1.2; white-space:nowrap; padding-bottom:5px; background-size:100% 8px;">半個室</span>
+              <span style="font-size:16px; font-weight:700; color:#5f8c47;">で安心</span>
+            </div>
+            <div style="font-size:12.5px; line-height:1.8; color:#5d6b50; margin-top:16px;">人目を気にせずリラックス。着替えのご用意もあり手ぶらでOK。</div>
           </div>
-          <div style="font-size:12.5px; line-height:1.8; color:#5d6b50; margin-top:16px;">人目を気にせずリラックス。着替えのご用意もあり手ぶらでOK。</div>
         </div>
       </div>
     </div>
@@ -261,15 +341,15 @@
         </div>
         <div style="flex:1;">
           <div class="eyebrow">GREETING</div>
-          <div class="h-sec" style="font-size:27px; margin-top:12px; line-height:1.6;">「いつもの毎日を、<br>もう一度あなたの手に。」</div>
+          <div class="h-sec" style="font-size:30px; margin-top:12px; line-height:1.6;">「いつもの毎日を、<br>もう一度あなたの手に。」</div>
           <div style="font-size:14.5px; line-height:2.05; color:#52584a; margin-top:20px;">たくさんの院の中から、このページをご覧いただきありがとうございます。痛みやしびれは、そのままにしておくと、少しずつ毎日の楽しみを奪っていきます。私たちは、目の前のつらさをやわらげるだけでなく、なぜその痛みが起きたのか——その原因にしっかり向き合うことを何より大切にしています。お一人おひとりの身体と暮らしに合わせて、ぶり返しにくい状態まで、じっくり寄り添っていきます。</div>
           <div style="display:flex; align-items:flex-end; justify-content:flex-end; gap:12px; margin-top:24px;">
             <span style="font-size:12px; color:#7a7a70;">院長</span>
-            <span style="font-size:21px; font-weight:700; color:#33372d;">氏名 ＿＿＿＿</span>
+            <span style="font-size:21px; font-weight:700; color:#33372d;">森谷 拓海</span>
           </div>
           <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:10px;">
             <span style="font-size:11px; color:#52584a; background:#fff; border-radius:5px; padding:5px 11px;">柔道整復師</span>
-            <span style="font-size:11px; color:#52584a; background:#fff; border-radius:5px; padding:5px 11px;">保有資格 ＿＿</span>
+            <span style="font-size:11px; color:#52584a; background:#fff; border-radius:5px; padding:5px 11px;">鍼灸師</span>
           </div>
         </div>
       </div>
@@ -280,7 +360,7 @@
   <section>
     <div class="inner" style="padding:64px 64px 40px; text-align:center;">
       <div class="eyebrow">MOVIE</div>
-      <div class="h-sec" style="font-size:27px; margin-top:10px;">こもれび整骨院のご紹介ムービー</div>
+      <div class="h-sec" style="font-size:30px; margin-top:10px;">こもれび整骨院のご紹介ムービー</div>
       <div style="position:relative; max-width:760px; margin:30px auto 0; border-radius:16px; overflow:hidden;">
         <div class="img-ph" style="width:100%; height:430px;">サムネイル画像</div>
         <div style="position:absolute; inset:0; background:rgba(20,28,16,.34); display:flex; align-items:center; justify-content:center;">
@@ -297,7 +377,7 @@
     <div class="inner" style="padding:64px 64px;">
       <div style="text-align:center; margin-bottom:42px;">
         <div class="eyebrow">RECOMMEND</div>
-        <div class="h-sec" style="font-size:28px; margin-top:10px; line-height:1.5;">医師や同業の先生方からも<br>信頼をいただいています</div>
+        <div class="h-sec" style="font-size:32px; margin-top:10px; line-height:1.5;">医師や同業の先生方からも<br>信頼をいただいています</div>
       </div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:26px;">
         <div style="background:#fffefb; border:1px solid #ebeae2; border-radius:16px; padding:28px; display:flex; gap:22px;">
@@ -325,7 +405,7 @@
     <div class="inner" id="voice" style="padding:64px 64px 30px;">
       <div style="text-align:center; margin-bottom:42px;">
         <div class="eyebrow">VOICE</div>
-        <div class="h-sec" style="font-size:30px; margin-top:10px;">お客様の声</div>
+        <div class="h-sec" style="font-size:34px; margin-top:10px;">お客様の声</div>
       </div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:26px;">
         <div style="border:1px solid #ebeae2; border-radius:16px; overflow:hidden; background:#fffefb;">
@@ -363,7 +443,7 @@
     <div class="inner" id="symptoms" style="padding:64px 64px;">
       <div style="text-align:center; margin-bottom:42px;">
         <div class="eyebrow">SYMPTOMS</div>
-        <div class="h-sec" style="font-size:30px; margin-top:10px;">症状から探す</div>
+        <div class="h-sec" style="font-size:34px; margin-top:10px;">症状から探す</div>
         <div style="font-size:14px; color:#5d7048; margin-top:12px;">気になる症状をお選びください。くわしい施術内容のページへご案内します。</div>
       </div>
       <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:14px;">
@@ -460,7 +540,7 @@
     <div class="inner" id="blog" style="padding:64px 64px;">
       <div style="text-align:center; margin-bottom:42px;">
         <div class="eyebrow">BLOG</div>
-        <div class="h-sec" style="font-size:28px; margin-top:10px;">お知らせ・コラム</div>
+        <div class="h-sec" style="font-size:32px; margin-top:10px;">お知らせ・コラム</div>
       </div>
       <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:22px;">
         <a href="#" style="border:1px solid #ebeae2; border-radius:14px; overflow:hidden; background:#fffefb; display:block;">
@@ -502,7 +582,7 @@
     <div class="inner" style="padding:64px 64px;">
       <div style="text-align:center; margin-bottom:44px;">
         <div class="eyebrow">ACCESS</div>
-        <div class="h-sec" style="font-size:30px; margin-top:10px;">アクセス・診療時間</div>
+        <div class="h-sec" style="font-size:34px; margin-top:10px;">アクセス・診療時間</div>
       </div>
       <div style="display:flex; flex-direction:column; gap:30px;">
         <div>
@@ -572,5 +652,67 @@
   </footer>
 
 </div>
+
+<script>
+(function(){
+  // ヘッダーは読み込み直後に降ろす
+  requestAnimationFrame(function(){
+    var h = document.querySelector('.anim-header');
+    if (h) h.classList.add('in');
+  });
+
+  // スクロールで現れる要素を収集（ヒーローより下のセクション）
+  var sections = Array.prototype.slice.call(document.querySelectorAll('.shell > section, .shell > footer'));
+  sections = sections.filter(function(s){ return !s.querySelector('.anim-hero-copy'); });
+
+  var groups = [];
+  sections.forEach(function(sec){
+    var inner = sec.querySelector('.inner') || sec;
+    // 見出しブロック・コンテンツの直接の子をアニメ対象に
+    var kids = Array.prototype.slice.call(inner.children);
+    if (kids.length){
+      kids.forEach(function(k){ k.classList.add('reveal'); });
+      groups.push(kids);
+    }
+    // グリッド/フレックスの中のカードを個別にスタッガー
+    var cardWraps = inner.querySelectorAll('[style*="display:grid"], [style*="display:flex"]');
+  });
+
+  // カードのスタッガー：グリッド/横並びの子に小さな遅延差をつける
+  var staggerHosts = document.querySelectorAll(
+    '#feature [style*="grid-template-columns"], ' +
+    '#symptoms [style*="grid-template-columns"], ' +
+    '#blog [style*="grid-template-columns"], ' +
+    '#voice [style*="grid-template-columns"]'
+  );
+
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (!e.isIntersecting) return;
+      var el = e.target;
+      io.unobserve(el);
+      var delay = parseFloat(el.getAttribute('data-delay') || '0');
+      setTimeout(function(){ el.classList.add('in'); }, delay);
+    });
+  }, { threshold:0.12, rootMargin:'0px 0px -8% 0px' });
+
+  groups.forEach(function(kids){
+    kids.forEach(function(k, i){
+      k.setAttribute('data-delay', Math.min(i,4) * 90);
+      io.observe(k);
+    });
+  });
+
+  // 個別カードのスタッガー
+  staggerHosts.forEach(function(host){
+    var cards = Array.prototype.slice.call(host.children);
+    cards.forEach(function(c, i){
+      c.classList.add('reveal');
+      c.setAttribute('data-delay', (i % 4) * 80);
+      io.observe(c);
+    });
+  });
+})();
+</script>
 </body>
 </html>
